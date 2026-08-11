@@ -84,7 +84,7 @@
     "base_url": "https://api.saygm.com/v1",
     "api_key_env": "SAYGM_API_KEY",
     "api_base_env": "SAYGM_API_BASE",
-    "supported_endpoints": ["/v1/chat/completions", "/v1/responses"]
+    "supported_endpoints": ["/v1/chat/completions", "/v1/responses", "/v1/messages"]
   },
   "sarvam": {
     "base_url": "https://api.sarvam.ai/v1",
