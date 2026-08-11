@@ -108,13 +108,24 @@ class JSONProviderAnthropicMessagesConfig(OpenAILikeAnthropicMessagesConfig):
         api_key: str | None = None,
         api_base: str | None = None,
     ) -> tuple[dict[str, str], str | None]:
+        resolved_api_key: Final = self._resolve_api_key(api_key)
+        api_key_header: Final = self._provider.anthropic_messages_api_key_header
+        present: Final = {key.lower() for key in headers}
+        if (
+            api_key_header
+            and resolved_api_key
+            and api_key_header.lower() not in present
+            and "authorization" not in present
+        ):
+            headers = {**headers, api_key_header: resolved_api_key}
+
         return super().validate_anthropic_messages_environment(
             headers=headers,
             model=model,
             messages=messages,
             optional_params=optional_params,
             litellm_params=litellm_params,
-            api_key=self._resolve_api_key(api_key),
+            api_key=resolved_api_key,
             api_base=api_base,
         )
 
