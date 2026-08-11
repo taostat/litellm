@@ -8,23 +8,23 @@ import litellm
 GM_API_BASE = "https://api.saygm.com/v1"
 
 GM_MODELS = [
-    "gm/openai/gpt-5.6-sol",
-    "gm/openai/gpt-5.6-luna",
-    "gm/openai/gpt-5.6-terra",
-    "gm/openai/gpt-5.5",
-    "gm/openai/gpt-5.5-pro",
-    "gm/openai/gpt-5.4",
-    "gm/openai/gpt-5.4-mini",
-    "gm/openai/gpt-5.4-nano",
-    "gm/openai/o3",
-    "gm/openai/o4-mini",
-    "gm/anthropic/claude-opus-5",
-    "gm/anthropic/claude-sonnet-5",
-    "gm/anthropic/claude-fable-5",
-    "gm/anthropic/claude-opus-4-8",
-    "gm/anthropic/claude-opus-4-7",
-    "gm/anthropic/claude-sonnet-4-6",
-    "gm/anthropic/claude-haiku-4-5",
+    "gm/gpt-5.6-sol",
+    "gm/gpt-5.6-luna",
+    "gm/gpt-5.6-terra",
+    "gm/gpt-5.5",
+    "gm/gpt-5.5-pro",
+    "gm/gpt-5.4",
+    "gm/gpt-5.4-mini",
+    "gm/gpt-5.4-nano",
+    "gm/o3",
+    "gm/o4-mini",
+    "gm/claude-opus-5",
+    "gm/claude-sonnet-5",
+    "gm/claude-fable-5",
+    "gm/claude-opus-4-8",
+    "gm/claude-opus-4-7",
+    "gm/claude-sonnet-4-6",
+    "gm/claude-haiku-4-5",
 ]
 
 
@@ -63,9 +63,9 @@ def test_gm_dynamic_config_env_vars():
 def test_gm_provider_detection_by_prefix():
     from litellm.litellm_core_utils.get_llm_provider_logic import get_llm_provider
 
-    model, provider, _, api_base = get_llm_provider("gm/openai/gpt-5.5")
+    model, provider, _, api_base = get_llm_provider("gm/gpt-5.5")
 
-    assert model == "openai/gpt-5.5"
+    assert model == "gpt-5.5"
     assert provider == "gm"
     assert api_base == GM_API_BASE
 
@@ -74,7 +74,7 @@ def test_gm_api_base_override():
     from litellm.litellm_core_utils.get_llm_provider_logic import get_llm_provider
 
     model, provider, api_key, api_base = get_llm_provider(
-        model="gm/anthropic/claude-opus-5",
+        model="gm/claude-opus-5",
         custom_llm_provider=None,
         api_base="https://custom.example.com/v1",
         api_key="sk-test",
@@ -109,7 +109,7 @@ def test_gm_responses_api_config():
 
     config = ProviderConfigManager.get_provider_responses_api_config(
         provider="gm",
-        model="openai/gpt-5.5",
+        model="gpt-5.5",
     )
 
     assert isinstance(config, OpenAIResponsesAPIConfig)
@@ -146,28 +146,28 @@ class TestGmCostMap:
 
     def test_context_and_output_limits(self):
         assert (
-            litellm.get_model_info("gm/openai/gpt-5.6-sol")["max_input_tokens"]
+            litellm.get_model_info("gm/gpt-5.6-sol")["max_input_tokens"]
             == 1050000
         )
         assert (
-            litellm.get_model_info("gm/openai/gpt-5.6-sol")["max_output_tokens"]
+            litellm.get_model_info("gm/gpt-5.6-sol")["max_output_tokens"]
             == 128000
         )
         assert (
-            litellm.get_model_info("gm/openai/gpt-5.5")["max_input_tokens"] == 1000000
+            litellm.get_model_info("gm/gpt-5.5")["max_input_tokens"] == 1000000
         )
         assert (
-            litellm.get_model_info("gm/anthropic/claude-sonnet-4-6")["max_output_tokens"]
+            litellm.get_model_info("gm/claude-sonnet-4-6")["max_output_tokens"]
             == 64000
         )
         assert (
-            litellm.get_model_info("gm/anthropic/claude-haiku-4-5")["max_output_tokens"]
+            litellm.get_model_info("gm/claude-haiku-4-5")["max_output_tokens"]
             == 32000
         )
 
     def test_cost_is_wired(self):
         prompt_cost, completion_cost = litellm.cost_per_token(
-            model="gm/openai/gpt-5.5",
+            model="gm/gpt-5.5",
             prompt_tokens=1_000_000,
             completion_tokens=1_000_000,
         )
@@ -175,7 +175,7 @@ class TestGmCostMap:
         assert completion_cost == pytest.approx(30.00)
 
         prompt_cost, completion_cost = litellm.cost_per_token(
-            model="gm/openai/gpt-5.6-luna",
+            model="gm/gpt-5.6-luna",
             prompt_tokens=1_000_000,
             completion_tokens=1_000_000,
         )
@@ -184,6 +184,6 @@ class TestGmCostMap:
 
     def test_cache_read_cost_is_wired(self):
         assert (
-            litellm.model_cost["gm/openai/gpt-5.5"]["cache_read_input_token_cost"]
+            litellm.model_cost["gm/gpt-5.5"]["cache_read_input_token_cost"]
             == 5e-07
         )
