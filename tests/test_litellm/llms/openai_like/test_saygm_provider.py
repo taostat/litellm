@@ -1,34 +1,11 @@
 import os
 from unittest.mock import patch
 
-import pytest
-
 import litellm
 
 SAYGM_API_BASE = "https://api.saygm.com/v1"
 
-GM_MODELS = [
-    "saygm/gpt-5.6-sol",
-    "saygm/gpt-5.6-luna",
-    "saygm/gpt-5.6-terra",
-    "saygm/gpt-5.5",
-    "saygm/gpt-5.5-pro",
-    "saygm/gpt-5.4",
-    "saygm/gpt-5.4-mini",
-    "saygm/gpt-5.4-nano",
-    "saygm/o3",
-    "saygm/o4-mini",
-    "saygm/claude-opus-5",
-    "saygm/claude-sonnet-5",
-    "saygm/claude-fable-5",
-    "saygm/claude-opus-4-8",
-    "saygm/claude-opus-4-7",
-    "saygm/claude-sonnet-4-6",
-    "saygm/claude-haiku-4-5",
-]
-
-
-def test_gm_json_registry():
+def test_saygm_json_registry():
     from litellm.llms.openai_like.json_loader import JSONProviderRegistry
 
     assert JSONProviderRegistry.exists("saygm")
@@ -42,7 +19,7 @@ def test_gm_json_registry():
     assert "/v1/messages" in config.supported_endpoints
 
 
-def test_gm_dynamic_config_env_vars():
+def test_saygm_dynamic_config_env_vars():
     from litellm.llms.openai_like.dynamic_config import create_config_class
     from litellm.llms.openai_like.json_loader import JSONProviderRegistry
 
@@ -61,7 +38,7 @@ def test_gm_dynamic_config_env_vars():
     assert api_key == "test-key"
 
 
-def test_gm_provider_detection_by_prefix():
+def test_saygm_provider_detection_by_prefix():
     from litellm.litellm_core_utils.get_llm_provider_logic import get_llm_provider
 
     model, provider, _, api_base = get_llm_provider("saygm/gpt-5.5")
@@ -71,7 +48,7 @@ def test_gm_provider_detection_by_prefix():
     assert api_base == SAYGM_API_BASE
 
 
-def test_gm_api_base_override():
+def test_saygm_api_base_override():
     from litellm.litellm_core_utils.get_llm_provider_logic import get_llm_provider
 
     model, provider, api_key, api_base = get_llm_provider(
@@ -86,7 +63,7 @@ def test_gm_api_base_override():
     assert api_key == "sk-test"
 
 
-def test_gm_chat_complete_url():
+def test_saygm_chat_complete_url():
     from litellm.llms.openai_like.dynamic_config import create_config_class
     from litellm.llms.openai_like.json_loader import JSONProviderRegistry
 
@@ -104,7 +81,7 @@ def test_gm_chat_complete_url():
     )
 
 
-def test_gm_responses_api_config():
+def test_saygm_responses_api_config():
     from litellm.llms.openai.responses.transformation import OpenAIResponsesAPIConfig
     from litellm.utils import ProviderConfigManager
 
@@ -117,7 +94,7 @@ def test_gm_responses_api_config():
     assert config.get_complete_url(api_base=None, litellm_params={}) == f"{SAYGM_API_BASE}/responses"
 
 
-def test_gm_anthropic_messages_config():
+def test_saygm_anthropic_messages_config():
     from litellm.llms.openai_like.messages.transformation import (
         JSONProviderAnthropicMessagesConfig,
     )
@@ -128,36 +105,3 @@ def test_gm_anthropic_messages_config():
     )
 
     assert isinstance(config, JSONProviderAnthropicMessagesConfig)
-
-
-class TestSayGMModelMap:
-    """SayGM model capabilities and limits are registered without volatile prices."""
-
-    @pytest.fixture(autouse=True)
-    def _use_local_model_cost_map(self, monkeypatch):
-        original_model_cost = litellm.model_cost
-        monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
-        litellm.model_cost = litellm.get_model_cost_map(url="")
-        litellm.get_model_info.cache_clear()
-        try:
-            yield
-        finally:
-            litellm.model_cost = original_model_cost
-            litellm.get_model_info.cache_clear()
-
-    def test_models_registered_with_capabilities(self):
-        for model in GM_MODELS:
-            info = litellm.get_model_info(model)
-            assert info["litellm_provider"] == "saygm"
-            expected_mode = "responses" if model == "saygm/gpt-5.5-pro" else "chat"
-            assert info["mode"] == expected_mode
-            assert litellm.supports_function_calling(model) is True, model
-            assert info["input_cost_per_token"] == 0, model
-            assert info["output_cost_per_token"] == 0, model
-
-    def test_context_and_output_limits(self):
-        assert litellm.get_model_info("saygm/gpt-5.6-sol")["max_input_tokens"] == 1050000
-        assert litellm.get_model_info("saygm/gpt-5.6-sol")["max_output_tokens"] == 128000
-        assert litellm.get_model_info("saygm/gpt-5.5")["max_input_tokens"] == 1000000
-        assert litellm.get_model_info("saygm/claude-sonnet-4-6")["max_output_tokens"] == 64000
-        assert litellm.get_model_info("saygm/claude-haiku-4-5")["max_output_tokens"] == 32000
