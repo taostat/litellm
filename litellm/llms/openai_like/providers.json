@@ -80,6 +80,12 @@
     "base_url": "https://api.gmi-serving.com/v1",
     "api_key_env": "GMI_API_KEY"
   },
+  "gm": {
+    "base_url": "https://api.saygm.com/v1",
+    "api_key_env": "GM_API_KEY",
+    "api_base_env": "GM_API_BASE",
+    "supported_endpoints": ["/v1/chat/completions", "/v1/responses"]
+  },
   "sarvam": {
     "base_url": "https://api.sarvam.ai/v1",
     "api_key_env": "SARVAM_API_KEY",
