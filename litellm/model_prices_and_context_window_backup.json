@@ -21934,10 +21934,10 @@
         "output_cost_per_token": 0.0,
         "output_vector_size": 2560
     },
-    "gm/gpt-5.6-sol": {
+    "saygm/gpt-5.6-sol": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1050000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -21945,10 +21945,10 @@
         "output_cost_per_token": 3e-05,
         "supports_function_calling": true
     },
-    "gm/gpt-5.6-luna": {
+    "saygm/gpt-5.6-luna": {
         "cache_read_input_token_cost": 2e-08,
         "input_cost_per_token": 2e-07,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1050000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -21956,10 +21956,10 @@
         "output_cost_per_token": 1.2e-06,
         "supports_function_calling": true
     },
-    "gm/gpt-5.6-terra": {
+    "saygm/gpt-5.6-terra": {
         "cache_read_input_token_cost": 2e-07,
         "input_cost_per_token": 2e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1050000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -21967,10 +21967,10 @@
         "output_cost_per_token": 1.2e-05,
         "supports_function_calling": true
     },
-    "gm/gpt-5.5": {
+    "saygm/gpt-5.5": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -21978,10 +21978,10 @@
         "output_cost_per_token": 3e-05,
         "supports_function_calling": true
     },
-    "gm/gpt-5.5-pro": {
+    "saygm/gpt-5.5-pro": {
         "cache_read_input_token_cost": 3e-06,
         "input_cost_per_token": 3e-05,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -21989,10 +21989,10 @@
         "output_cost_per_token": 0.00018,
         "supports_function_calling": true
     },
-    "gm/gpt-5.4": {
+    "saygm/gpt-5.4": {
         "cache_read_input_token_cost": 2.5e-07,
         "input_cost_per_token": 2.5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22000,10 +22000,10 @@
         "output_cost_per_token": 1.5e-05,
         "supports_function_calling": true
     },
-    "gm/gpt-5.4-mini": {
+    "saygm/gpt-5.4-mini": {
         "cache_read_input_token_cost": 7.5e-08,
         "input_cost_per_token": 7.5e-07,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22011,10 +22011,10 @@
         "output_cost_per_token": 4.5e-06,
         "supports_function_calling": true
     },
-    "gm/gpt-5.4-nano": {
+    "saygm/gpt-5.4-nano": {
         "cache_read_input_token_cost": 2e-08,
         "input_cost_per_token": 2e-07,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22022,10 +22022,10 @@
         "output_cost_per_token": 1.25e-06,
         "supports_function_calling": true
     },
-    "gm/o3": {
+    "saygm/o3": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 2e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22033,10 +22033,10 @@
         "output_cost_per_token": 8e-06,
         "supports_function_calling": true
     },
-    "gm/o4-mini": {
+    "saygm/o4-mini": {
         "cache_read_input_token_cost": 2.75e-07,
         "input_cost_per_token": 1.1e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22044,10 +22044,10 @@
         "output_cost_per_token": 4.4e-06,
         "supports_function_calling": true
     },
-    "gm/claude-opus-5": {
+    "saygm/claude-opus-5": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22055,10 +22055,10 @@
         "output_cost_per_token": 2.5e-05,
         "supports_function_calling": true
     },
-    "gm/claude-sonnet-5": {
+    "saygm/claude-sonnet-5": {
         "cache_read_input_token_cost": 3e-07,
         "input_cost_per_token": 3e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22066,10 +22066,10 @@
         "output_cost_per_token": 1e-05,
         "supports_function_calling": true
     },
-    "gm/claude-fable-5": {
+    "saygm/claude-fable-5": {
         "cache_read_input_token_cost": 1e-06,
         "input_cost_per_token": 1e-05,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22077,10 +22077,10 @@
         "output_cost_per_token": 5e-05,
         "supports_function_calling": true
     },
-    "gm/claude-opus-4-8": {
+    "saygm/claude-opus-4-8": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22088,10 +22088,10 @@
         "output_cost_per_token": 2.5e-05,
         "supports_function_calling": true
     },
-    "gm/claude-opus-4-7": {
+    "saygm/claude-opus-4-7": {
         "cache_read_input_token_cost": 5e-07,
         "input_cost_per_token": 5e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
         "max_tokens": 128000,
@@ -22099,10 +22099,10 @@
         "output_cost_per_token": 2.5e-05,
         "supports_function_calling": true
     },
-    "gm/claude-sonnet-4-6": {
+    "saygm/claude-sonnet-4-6": {
         "cache_read_input_token_cost": 3e-07,
         "input_cost_per_token": 3e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 64000,
         "max_tokens": 64000,
@@ -22110,10 +22110,10 @@
         "output_cost_per_token": 1e-05,
         "supports_function_calling": true
     },
-    "gm/claude-haiku-4-5": {
+    "saygm/claude-haiku-4-5": {
         "cache_read_input_token_cost": 1e-07,
         "input_cost_per_token": 1e-06,
-        "litellm_provider": "gm",
+        "litellm_provider": "saygm",
         "max_input_tokens": 1000000,
         "max_output_tokens": 32000,
         "max_tokens": 32000,
