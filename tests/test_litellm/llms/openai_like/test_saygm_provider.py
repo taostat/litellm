@@ -5,6 +5,7 @@ import litellm
 
 SAYGM_API_BASE = "https://api.saygm.com/v1"
 
+
 def test_saygm_json_registry():
     from litellm.llms.openai_like.json_loader import JSONProviderRegistry
 
@@ -14,6 +15,7 @@ def test_saygm_json_registry():
     assert config.base_url == SAYGM_API_BASE
     assert config.api_key_env == "SAYGM_API_KEY"
     assert config.api_base_env == "SAYGM_API_BASE"
+    assert config.anthropic_messages_api_key_header == "x-api-key"
     assert "/v1/chat/completions" in config.supported_endpoints
     assert "/v1/responses" in config.supported_endpoints
     assert "/v1/messages" in config.supported_endpoints
@@ -105,3 +107,36 @@ def test_saygm_anthropic_messages_config():
     )
 
     assert isinstance(config, JSONProviderAnthropicMessagesConfig)
+
+    with patch.dict(os.environ, {"SAYGM_API_KEY": "test-key"}):
+        headers, api_base = config.validate_anthropic_messages_environment(
+            headers={},
+            model="claude-opus-5",
+            messages=[],
+            optional_params={},
+            litellm_params={},
+        )
+
+    assert headers["x-api-key"] == "test-key"
+    assert "authorization" not in {key.lower() for key in headers}
+    assert api_base is None
+
+
+def test_saygm_anthropic_messages_preserves_caller_auth():
+    config = litellm.ProviderConfigManager.get_provider_anthropic_messages_config(
+        provider=litellm.LlmProviders.SAYGM,
+        model="claude-opus-5",
+    )
+    caller_headers = {"Authorization": "Bearer caller-token"}
+
+    headers, _ = config.validate_anthropic_messages_environment(
+        headers=caller_headers,
+        model="claude-opus-5",
+        messages=[],
+        optional_params={},
+        litellm_params={},
+        api_key="generated-key",
+    )
+
+    assert headers["Authorization"] == "Bearer caller-token"
+    assert "x-api-key" not in {key.lower() for key in headers}

@@ -17,6 +17,7 @@ class SimpleProviderConfig:
         self.base_url = data["base_url"]
         self.api_key_env = data["api_key_env"]
         self.api_base_env = data.get("api_base_env")
+        self.anthropic_messages_api_key_header = data.get("anthropic_messages_api_key_header")
         self.base_class = data.get("base_class", "openai_gpt")
         self.param_mappings = data.get("param_mappings", {})
         self.constraints = data.get("constraints", {})
