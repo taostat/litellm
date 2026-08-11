@@ -1123,8 +1123,8 @@
         "interactions": true
       }
     },
-    "gm": {
-      "display_name": "GM (`gm`)",
+    "saygm": {
+      "display_name": "SayGM (`saygm`)",
       "endpoints": {
         "chat_completions": true,
         "messages": true,
