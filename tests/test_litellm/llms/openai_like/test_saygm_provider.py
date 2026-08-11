@@ -39,6 +39,7 @@ def test_gm_json_registry():
     assert config.api_base_env == "SAYGM_API_BASE"
     assert "/v1/chat/completions" in config.supported_endpoints
     assert "/v1/responses" in config.supported_endpoints
+    assert "/v1/messages" in config.supported_endpoints
 
 
 def test_gm_dynamic_config_env_vars():
@@ -111,17 +112,26 @@ def test_gm_responses_api_config():
         provider="saygm",
         model="gpt-5.5",
     )
-
     assert isinstance(config, OpenAIResponsesAPIConfig)
     assert config.custom_llm_provider == "saygm"
-    assert (
-        config.get_complete_url(api_base=None, litellm_params={})
-        == f"{SAYGM_API_BASE}/responses"
+    assert config.get_complete_url(api_base=None, litellm_params={}) == f"{SAYGM_API_BASE}/responses"
+
+
+def test_gm_anthropic_messages_config():
+    from litellm.llms.openai_like.messages.transformation import (
+        JSONProviderAnthropicMessagesConfig,
     )
 
+    config = litellm.ProviderConfigManager.get_provider_anthropic_messages_config(
+        provider=litellm.LlmProviders.SAYGM,
+        model="claude-opus-5",
+    )
 
-class TestGmCostMap:
-    """The gm models are registered in the cost map so LiteLLM can price requests."""
+    assert isinstance(config, JSONProviderAnthropicMessagesConfig)
+
+
+class TestSayGMModelMap:
+    """SayGM model capabilities and limits are registered without volatile prices."""
 
     @pytest.fixture(autouse=True)
     def _use_local_model_cost_map(self, monkeypatch):
@@ -139,51 +149,15 @@ class TestGmCostMap:
         for model in GM_MODELS:
             info = litellm.get_model_info(model)
             assert info["litellm_provider"] == "saygm"
-            assert info["mode"] == "chat"
+            expected_mode = "responses" if model == "saygm/gpt-5.5-pro" else "chat"
+            assert info["mode"] == expected_mode
             assert litellm.supports_function_calling(model) is True, model
-            assert info["input_cost_per_token"] > 0, model
-            assert info["output_cost_per_token"] > 0, model
+            assert info["input_cost_per_token"] == 0, model
+            assert info["output_cost_per_token"] == 0, model
 
     def test_context_and_output_limits(self):
-        assert (
-            litellm.get_model_info("saygm/gpt-5.6-sol")["max_input_tokens"]
-            == 1050000
-        )
-        assert (
-            litellm.get_model_info("saygm/gpt-5.6-sol")["max_output_tokens"]
-            == 128000
-        )
-        assert (
-            litellm.get_model_info("saygm/gpt-5.5")["max_input_tokens"] == 1000000
-        )
-        assert (
-            litellm.get_model_info("saygm/claude-sonnet-4-6")["max_output_tokens"]
-            == 64000
-        )
-        assert (
-            litellm.get_model_info("saygm/claude-haiku-4-5")["max_output_tokens"]
-            == 32000
-        )
-
-    def test_cost_is_wired(self):
-        prompt_cost, completion_cost = litellm.cost_per_token(
-            model="saygm/gpt-5.5",
-            prompt_tokens=1_000_000,
-            completion_tokens=1_000_000,
-        )
-        assert prompt_cost == pytest.approx(5.00)
-        assert completion_cost == pytest.approx(30.00)
-
-        prompt_cost, completion_cost = litellm.cost_per_token(
-            model="saygm/gpt-5.6-luna",
-            prompt_tokens=1_000_000,
-            completion_tokens=1_000_000,
-        )
-        assert prompt_cost == pytest.approx(0.20)
-        assert completion_cost == pytest.approx(1.20)
-
-    def test_cache_read_cost_is_wired(self):
-        assert (
-            litellm.model_cost["saygm/gpt-5.5"]["cache_read_input_token_cost"]
-            == 5e-07
-        )
+        assert litellm.get_model_info("saygm/gpt-5.6-sol")["max_input_tokens"] == 1050000
+        assert litellm.get_model_info("saygm/gpt-5.6-sol")["max_output_tokens"] == 128000
+        assert litellm.get_model_info("saygm/gpt-5.5")["max_input_tokens"] == 1000000
+        assert litellm.get_model_info("saygm/claude-sonnet-4-6")["max_output_tokens"] == 64000
+        assert litellm.get_model_info("saygm/claude-haiku-4-5")["max_output_tokens"] == 32000
